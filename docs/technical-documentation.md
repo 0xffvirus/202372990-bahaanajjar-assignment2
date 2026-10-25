@@ -1,6 +1,6 @@
 # Technical documentation
 
-Bahaa Najjar's portfolio for SWE363 Assignment 2. The Assignment 1 version of this document is kept in [`archive/assignment1-technical-documentation.md`](archive/assignment1-technical-documentation.md).
+Bahaa Najjar's portfolio for SWE363 Assignment 2.
 
 ## 1. Architecture
 

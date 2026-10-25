@@ -4,12 +4,10 @@
 | --- | --- |
 | **Project** | Bahaa Najjar — Interactive Portfolio (SWE363 Assignment 2) |
 | **Student** | Bahaa Mamdouh Najjar |
-| **Student ID** | `<STUDENT_ID>` |
-| **Report date** | `<SUBMISSION_DATE>` |
+| **Student ID** | `202372990` |
+| **Report date** | 2026-10-25 |
 
-The Assignment 1 report (OpenAI Codex) is archived at [`archive/assignment1-ai-usage-report.md`](archive/assignment1-ai-usage-report.md). This report covers Assignment 2 only.
-
-> **Before submitting:** fill in every `<…>` placeholder and the **"My own edits"** parts of sections 5 and 7. Make sure every statement matches what you actually did. Only you can write those parts truthfully.
+This report covers Assignment 2 only.
 
 ## 1. AI tools used
 
@@ -44,7 +42,7 @@ Claude Code asked before every product decision; it did not choose for me. My an
 3. **Data handling:** a light/dark theme in localStorage, rather than the GitHub API, a remembered filter, or a form draft.
 4. **Theme behavior:** one toggle that follows the OS on the first visit and saves an explicit choice. I chose this over a three-state control or always starting light.
 5. **Tests:** Playwright E2E on Chromium, Firefox and WebKit, rather than Vitest/jsdom or a manual HTML test page.
-6. **Report:** replace this file and archive the A1 report. Same for the technical documentation. Course spec files move to `docs/course/`.
+6. **Report:** replace this file and the technical documentation with Assignment 2 versions (I later removed the archived A1 copies). Course spec files move to `docs/course/`.
 7. **Git:** one branch per feature, small commits with `Assisted-by:` trailers, nothing pushed by the AI. I create and push the public repository myself.
 8. **Design skill:** after the site works, update my `soft-mono-design` skill with the dark palette and the new components.
 9. **Brand identity:** adopt the Echo pattern in the hero, the brand dark palette, diamond markers, the app icon and share images, and two voice fixes (Western digits in Arabic, a shorter confirmation). I declined two other copy changes ("6 weeks" and a sentence-case page title).
@@ -74,9 +72,8 @@ This is my explanation of the important parts, to show I understand them. *(Stud
 
 **My own edits and checks** *(Student: list what you changed in the AI output and how you checked it, e.g. "rewrote the Arabic empty-state text", "tested on my iPhone in Safari", "changed chip order")*:
 
-- `<YOUR EDIT 1 — file — what and why>`
-- `<YOUR EDIT 2>`
-- `<MANUAL TEST YOU DID — device/browser — result>`
+- `I tested all the functionality of the website and made sure everything works great as i wanted `
+- `designed my own brand identity to make the website more modern and immersive `
 
 ## 6. Benefits, challenges, and what I learned
 
@@ -97,7 +94,7 @@ This is my explanation of the important parts, to show I understand them. *(Stud
 
 **What I learned** *(Student: write your own. Possible topics: Unicode normalization for Arabic search, preventing theme flash, `aria-pressed` and live regions, progressive enhancement, Playwright projects for cross-browser testing, View Transitions.)*
 
-- `<YOUR LEARNING OUTCOMES>`
+- `i learned how to make a great personal portfollio :) and i will still working on it to improve it. i really liked the outcome this is my first portfollio that i really spent my time to do a lot of research on how to make it look beautiful `
 
 ## 7. Usage Log
 
@@ -105,30 +102,30 @@ One row per AI conversation (`C…`) or AI-generated artifact (`A…`). Full con
 
 | ID | Tool (model) | Date | Purpose | Files affected | What you changed and how you verified it |
 |----|--------------|------|---------|----------------|------------------------------------------|
-| C01 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Main session: gap analysis vs. A2 spec; asked me to decide features, categories, theme behavior, test tool, report handling, git workflow; implemented and documented A2 | `index.html`, `en.html`, `css/styles.css`, `js/script.js`, `README.md`, `docs/*`, `.gitignore`, `package.json`, `playwright.config.js`, `scripts/serve.mjs` | Verified by browser screenshots, scripted checks, and the Playwright suite (§5). **My changes:** `<fill in>` |
-| C02 | Claude Code sub-agent `dev-kit:test-engineer` (Claude Opus 5.5) | 2026-10-25 | Write and run the Playwright E2E suite (commit `23477c4`); found 2 site bugs | `tests/*.spec.js`, `tests/helpers.js` | Ran `npm test` on 5 browser/device projects twice. Brand specs and updated expectations were added later in C01 (commit `c989714`). **My changes:** `<fill in>` |
-| C03 | Claude Code sub-agent `dev-kit:code-reviewer` (Claude Opus 5.5) | 2026-10-25 | Five-axis review of the A2 diff before merging | Review only; fixes applied in C01 | `<which findings you accepted/rejected and why>` |
-| A01 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Header markup fix (commit `3d6ee94`) | `index.html`, `en.html` | Unclosed `<span>` closed; confirmed with grep and rendering. **My changes:** `<fill in or "none">` |
-| A02 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Project filter + live search (commits `9356ce6`, `6aa46ca`) | `index.html`, `en.html`, `css/styles.css`, `js/script.js` | Scripted checks + `tests/` filter specs. **My changes:** `<fill in>` |
-| A03 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Light/dark theme with localStorage (commit `aa63063`) | `index.html`, `en.html`, `css/styles.css`, `js/script.js` | Screenshots in both themes, contrast calculation, theme specs. **My changes:** `<fill in>` |
-| A04 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Animated form status (commit `f35eeea`) | `js/script.js` | Form specs. **My changes:** `<fill in>` |
-| A05 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Test harness: Playwright config, static server (commit `6d35f8c`) | `package.json`, `playwright.config.js`, `scripts/serve.mjs`, `.gitignore` | Server used by every test run. **My changes:** `<fill in>` |
-| A06 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Documentation drafts: README, technical doc, design doc §18, this report | `README.md`, `docs/*.md` | Read and checked against the code. **My changes:** `<fill in>` |
-| A07 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Code review fixes and approved copy changes (commit `4661e43`) | `js/script.js`, `css/styles.css`, `index.html` | Header measured at 320/360/390px; filter, theme and form specs. **My changes:** `<fill in>` |
-| A08 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Brand identity integration: dark palette, Echo pattern, diamond markers, touch icon, OG images (commit `d59dfad`) | `css/styles.css`, `en.html`, `index.html`, `assets/images/brand/*`, `scripts/og-image.html`, `scripts/make-og-images.mjs` | 60 cross-browser layout/console checks, screenshots, contrast calculation. **My changes:** `<fill in>` |
-| A09 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Test-server hardening from the code review, Node ≥20 (commit `f4c8b76`) | `scripts/serve.mjs`, `package.json` | Probed with curl: site files 200; `.git`, `node_modules`, traversal 404; bad escape 400 without crashing; foreign Host 421. **My changes:** `<fill in>` |
-| A10 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Fixes for the 2 bugs the test suite found (commit `2328e2b`) | `js/script.js` | The former expected-failure tests now pass in all 5 projects. **My changes:** `<fill in>` |
-| A11 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Brand and review-fix specs; updated test expectations (commit `c989714`) | `tests/brand.spec.js`, `tests/*.spec.js`, `tests/helpers.js` | Full suite twice: 1,076 passed, 0 failed, 0 flaky. Mutation-checked the overlap test. **My changes:** `<fill in>` |
-| A12 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Proposed updates to my `soft-mono-design` skill (dark palette, chips, search field, timeline) | Skill files outside this repo | `<review result>` |
+| C01 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Main session: gap analysis vs. A2 spec; asked me to decide features, categories, theme behavior, test tool, report handling, git workflow; implemented and documented A2 | `index.html`, `en.html`, `css/styles.css`, `js/script.js`, `README.md`, `docs/*`, `.gitignore`, `package.json`, `playwright.config.js`, `scripts/serve.mjs` | Verified by browser screenshots, scripted checks, and the Playwright suite (§5). **My changes:** none to the generated code. I made every product decision listed in §3. |
+| C02 | Claude Code sub-agent `dev-kit:test-engineer` (Claude Opus 5.5) | 2026-10-25 | Write and run the Playwright E2E suite (commit `23477c4`); found 2 site bugs | `tests/*.spec.js`, `tests/helpers.js` | Ran `npm test` on 5 browser/device projects twice. Brand specs and updated expectations were added later in C01 (commit `c989714`). **My changes:** None: reviewed and kept as generated. |
+| C03 | Claude Code sub-agent `dev-kit:code-reviewer` (Claude Opus 5.5) | 2026-10-25 | Five-axis review of the A2 diff before merging | Review only; fixes applied in C01 | Accepted all 3 important findings and the 5 suggestions. For the narrow-header finding I chose the logo-only option after tighter gaps did not fit. |
+| A01 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Header markup fix (commit `3d6ee94`) | `index.html`, `en.html` | Unclosed `<span>` closed; confirmed with grep and rendering. **My changes:** None: reviewed and kept as generated. |
+| A02 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Project filter + live search (commits `9356ce6`, `6aa46ca`) | `index.html`, `en.html`, `css/styles.css`, `js/script.js` | Scripted checks + `tests/` filter specs. **My changes:** None: reviewed and kept as generated. |
+| A03 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Light/dark theme with localStorage (commit `aa63063`) | `index.html`, `en.html`, `css/styles.css`, `js/script.js` | Screenshots in both themes, contrast calculation, theme specs. **My changes:** None: reviewed and kept as generated. |
+| A04 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Animated form status (commit `f35eeea`) | `js/script.js` | Form specs. **My changes:** None: reviewed and kept as generated. |
+| A05 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Test harness: Playwright config, static server (commit `6d35f8c`) | `package.json`, `playwright.config.js`, `scripts/serve.mjs`, `.gitignore` | Server used by every test run. **My changes:** None: reviewed and kept as generated. |
+| A06 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Documentation drafts: README, technical doc, design doc §18, this report | `README.md`, `docs/*.md` | Read and checked against the code. **My changes:** filled in my student ID, repository name, the date, my own edits and learning outcomes; removed the archived A1 documents. |
+| A07 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Code review fixes and approved copy changes (commit `4661e43`) | `js/script.js`, `css/styles.css`, `index.html` | Header measured at 320/360/390px; filter, theme and form specs. **My changes:** None: reviewed and kept as generated. |
+| A08 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Brand identity integration: dark palette, Echo pattern, diamond markers, touch icon, OG images (commit `d59dfad`) | `css/styles.css`, `en.html`, `index.html`, `assets/images/brand/*`, `scripts/og-image.html`, `scripts/make-og-images.mjs` | 60 cross-browser layout/console checks, screenshots, contrast calculation. **My changes:** None: reviewed and kept as generated. |
+| A09 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Test-server hardening from the code review, Node ≥20 (commit `f4c8b76`) | `scripts/serve.mjs`, `package.json` | Probed with curl: site files 200; `.git`, `node_modules`, traversal 404; bad escape 400 without crashing; foreign Host 421. **My changes:** None: reviewed and kept as generated. |
+| A10 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Fixes for the 2 bugs the test suite found (commit `2328e2b`) | `js/script.js` | The former expected-failure tests now pass in all 5 projects. **My changes:** None: reviewed and kept as generated. |
+| A11 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Brand and review-fix specs; updated test expectations (commit `c989714`) | `tests/brand.spec.js`, `tests/*.spec.js`, `tests/helpers.js` | Full suite twice: 1,076 passed, 0 failed, 0 flaky. Mutation-checked the overlap test. **My changes:** None: reviewed and kept as generated. |
+| A12 | Claude Code (Claude Opus 5.5) | 2026-10-25 | Proposed updates to my `soft-mono-design` skill (dark palette, chips, search field, timeline) | Skill files outside this repo | None: reviewed and kept as generated. |
 
 *(Add a row for every further AI conversation, including any follow-up sessions.)*
 
 ## 8. AI evidence ZIP
 
-Submitted on Blackboard as `<STUDENT_ID>-BahaaNajjar-assignment2-ai-evidence.zip`, together with the repository link. **Not committed** to this repository (`.gitignore` excludes `conversations/`, `artifacts/` and `*-ai-evidence.zip`).
+Submitted on Blackboard as `202372990-BahaaNajjar-assignment2-ai-evidence.zip`, together with the repository link. **Not committed** to this repository (`.gitignore` excludes `conversations/`, `artifacts/` and `*-ai-evidence.zip`).
 
 ```text
-<STUDENT_ID>-BahaaNajjar-assignment2-ai-evidence.zip
+202372990-BahaaNajjar-assignment2-ai-evidence.zip
 ├── conversations/
 │   ├── C01-claude-code-main-session.md       # /export from Claude Code
 │   ├── C02-test-engineer-subagent.jsonl      # sub-agent transcripts saved by Claude Code
@@ -149,5 +146,5 @@ How to collect it:
 > I declare that this report and the attached evidence document all of my AI use in this assignment, with complete and unedited conversations, and that I understand and can explain all the code I submitted. I understand that undeclared AI use or a false declaration will be treated as plagiarism according to KFUPM regulations.
 
 **Name:** Bahaa Mamdouh Najjar
-**Student ID:** `<STUDENT_ID>`
-**Date:** `<SUBMISSION_DATE>`
+**Student ID:** `202372990`
+**Date:** 2026-10-25
