@@ -12,7 +12,7 @@ const formCopy = isArabic
       tooLong: (limit) => `يرجى استخدام ${limit} حرفًا أو أقل.`,
       invalid: "يرجى مراجعة الحقول الموضّحة. لم تُرسل رسالتك.",
       valid:
-        "بيانات رسالتك صالحة. هذا نموذج تجريبي، ولم تُرسل أو تُحفظ أي معلومات. للتواصل، استخدم رابط البريد الإلكتروني المباشر.",
+        "رسالتك جاهزة. هذا نموذج تجريبي لا يرسل شيئًا، لذا استخدم رابط البريد الإلكتروني بدلًا منه.",
     }
   : {
       required: {
@@ -25,7 +25,7 @@ const formCopy = isArabic
       invalid:
         "Please check the highlighted fields. Your message has not been sent.",
       valid:
-        "Your message passes the form checks. This is a frontend demo — nothing has been sent or stored. Use the direct email link to get in touch.",
+        "Your message looks good. This demo doesn’t send anything, so please use the email link instead.",
     };
 
 // This is a nonmodal disclosure: keyboard focus follows normal page order.
@@ -179,8 +179,150 @@ reducedMotion.addEventListener("change", () =>
   disclosures.forEach((controller) => controller.finish()),
 );
 
+// Project filters: a category chip and the live search combine, and both must match.
+const projectTools = document.querySelector("#project-tools");
+const projects = [...document.querySelectorAll(".project")];
+const chips = [...projectTools.querySelectorAll(".chip")];
+const searchInput = document.querySelector("#project-search");
+const filterStatus = document.querySelector("#filter-status");
+const emptyState = document.querySelector("#project-empty");
+const categoryNames = new Map(
+  chips.map((chip) => [chip.dataset.filter, chip.textContent.trim()]),
+);
+let activeCategory = "all";
+let statusTimer;
+// Declared here because filtering (which can run from a hash link at load) uses it.
+let revealObserver;
+
+// Fold case, Latin accents, and Arabic diacritics/letter variants, so "resume"
+// finds "résumé" and "اداره" finds "إدارة". NFKD splits hamza forms from alef.
+function normalizeSearch(text) {
+  return text
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670]/g, "")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .toLowerCase();
+}
+
+// Index each card once: its title, caption, tags, notes, and category names.
+const searchIndex = new Map(
+  projects.map((project) => {
+    const categories = project.dataset.categories.split(" ");
+    const text = [
+      ...project.querySelectorAll("h3, .project-caption, .project-details p"),
+    ].map((element) => element.textContent);
+    categories.forEach((key) => text.push(key, categoryNames.get(key) ?? ""));
+    return [project, { categories, text: normalizeSearch(text.join(" ")) }];
+  }),
+);
+
+function describeResults(shown, query) {
+  const total = projects.length;
+  const category =
+    activeCategory === "all" ? "" : categoryNames.get(activeCategory);
+  if (isArabic) {
+    if (shown > 0)
+      return `المشاريع المعروضة: ${shown} من ${total}`;
+    const scope = category ? ` في فئة ${category}` : "";
+    return query
+      ? `لا توجد مشاريع تطابق «\u2068${query}\u2069»${scope}.`
+      : `لا توجد مشاريع${scope} حاليًا.`;
+  }
+  if (shown === total) return `Showing all ${total} projects`;
+  if (shown > 0) return `Showing ${shown} of ${total} projects`;
+  const scope = category ? ` in ${category}` : "";
+  return query
+    ? `No projects match “\u2068${query}\u2069”${scope}.`
+    : `No projects${scope} yet.`;
+}
+
+// Typing waits for a pause before updating the live region, so screen readers
+// announce the result once instead of on every keystroke.
+function announceResults(message, debounce) {
+  clearTimeout(statusTimer);
+  const write = () => {
+    if (filterStatus.textContent !== message) filterStatus.textContent = message;
+  };
+  if (debounce) statusTimer = setTimeout(write, 450);
+  else write();
+}
+
+function applyFilters({ animate = true, debounce = false } = {}) {
+  const query = searchInput.value.trim();
+  const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
+  let shown = 0;
+  let revealed = 0;
+  projects.forEach((project) => {
+    const { categories, text } = searchIndex.get(project);
+    const matches =
+      (activeCategory === "all" || categories.includes(activeCategory)) &&
+      terms.every((term) => text.includes(term));
+    const wasHidden = project.hidden;
+    project.hidden = !matches;
+    if (!matches) return;
+    shown += 1;
+    // Fade in only cards that were hidden, staggered so the change reads clearly.
+    if (animate && wasHidden && !reducedMotion.matches && project.animate) {
+      revealObserver?.unobserve(project);
+      project.animate(
+        [
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        {
+          duration: 400,
+          delay: revealed * 60,
+          easing: "cubic-bezier(.2,.8,.2,1)",
+          fill: "backwards",
+        },
+      );
+      revealed += 1;
+    }
+  });
+  emptyState.hidden = shown > 0;
+  announceResults(describeResults(shown, query), debounce);
+}
+
+function setCategory(category) {
+  activeCategory = category;
+  chips.forEach((chip) =>
+    chip.setAttribute("aria-pressed", String(chip.dataset.filter === category)),
+  );
+}
+
+function resetFilters() {
+  searchInput.value = "";
+  setCategory("all");
+  applyFilters();
+}
+
+chips.forEach((chip) =>
+  chip.addEventListener("click", () => {
+    setCategory(chip.dataset.filter);
+    applyFilters();
+  }),
+);
+searchInput.addEventListener("input", () => applyFilters({ debounce: true }));
+// The reset button disappears with the empty state, so move focus to the search field.
+document.querySelector("#filter-reset").addEventListener("click", () => {
+  resetFilters();
+  searchInput.focus();
+});
+projectTools.hidden = false;
+applyFilters({ animate: false });
+
 function openProjectDetails(target) {
   if (!(target instanceof HTMLDetailsElement)) return;
+  // A link to a filtered-out project clears the filters so its notes are visible.
+  // The browser already tried to scroll while the card was hidden, so scroll again.
+  if (target.closest(".project")?.hidden) {
+    resetFilters();
+    target.scrollIntoView({
+      block: "start",
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    });
+  }
   const controller = disclosures.get(target);
   if (controller) controller.setOpen(true);
   else target.open = true;
@@ -245,24 +387,33 @@ fields.forEach((field) => {
     delete status.dataset.state;
   });
 });
+// Slide the status message in so a repeated result still reads as new feedback.
+function showStatus(state, message) {
+  status.dataset.state = state;
+  status.textContent = message;
+  if (reducedMotion.matches || !status.animate) return;
+  status.animate(
+    [
+      { opacity: 0, transform: "translateY(-6px)" },
+      { opacity: 1, transform: "translateY(0)" },
+    ],
+    { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" },
+  );
+}
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const results = fields.map(validateField);
   if (results.includes(false)) {
-    status.dataset.state = "invalid";
-    status.textContent = formCopy.invalid;
+    showStatus("invalid", formCopy.invalid);
     fields[results.indexOf(false)].focus();
     return;
   }
   // Local checks are synchronous. Never simulate a request or claim delivery.
-  status.dataset.state = "valid";
-  status.textContent = formCopy.valid;
+  showStatus("valid", formCopy.valid);
 });
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 // Animate once when an element enters the viewport. No permanently hidden content.
-
-let revealObserver;
 function configureMotion() {
   revealObserver?.disconnect();
   if (reducedMotion.matches) {
@@ -304,3 +455,49 @@ function updateLanguageDestination() {
 }
 updateLanguageDestination();
 window.addEventListener("hashchange", updateLanguageDestination);
+
+// Theme: the inline <head> script already applied the saved or system theme.
+// The toggle saves an explicit choice; without one, the page follows the OS.
+const themeToggle = document.querySelector(".theme-toggle");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+// Mirrors --color-canvas per theme. Read from JS rather than computed style:
+// Safari can run this deferred script before the stylesheet applies.
+const themeCanvas = { light: "#f7f7f7", dark: "#000000" };
+let currentTheme = document.documentElement.dataset.theme;
+
+function readSavedTheme() {
+  try {
+    const saved = localStorage.getItem("theme");
+    return saved === "dark" || saved === "light" ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+  themeColor.content = themeCanvas[theme];
+}
+
+themeToggle.addEventListener("click", () => {
+  // View Transitions apply the change asynchronously, so read the tracked value.
+  const next = currentTheme === "dark" ? "light" : "dark";
+  currentTheme = next;
+  try {
+    localStorage.setItem("theme", next);
+  } catch {
+    // Storage can be blocked (private mode); the theme still applies for this visit.
+  }
+  // Cross-fade where View Transitions are supported; otherwise switch instantly.
+  if (document.startViewTransition && !reducedMotion.matches)
+    document.startViewTransition(() => applyTheme(next));
+  else applyTheme(next);
+});
+systemDark.addEventListener("change", (event) => {
+  if (!readSavedTheme()) applyTheme(event.matches ? "dark" : "light");
+});
+applyTheme(readSavedTheme() ?? (systemDark.matches ? "dark" : "light"));
+themeToggle.hidden = false;

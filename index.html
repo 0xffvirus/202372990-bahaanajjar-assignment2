@@ -15,6 +15,34 @@
       href="assets/images/brand/Logo%20White%20Black%20Background.png"
       type="image/png"
     />
+    <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png" />
+    <!-- Link previews. Social crawlers need absolute URLs: after deploying,
+         prefix og:image with the site's address (see README). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="بهاء نجار — طالب هندسة برمجيات" />
+    <meta property="og:description" content="بهاء نجار، طالب هندسة برمجيات في جامعة الملك فهد للبترول والمعادن. مشاريع وواجهات مدروسة وشغف بالتعلّم." />
+    <meta property="og:image" content="assets/images/brand/og-ar.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="بهاء نجار. طالب هندسة برمجيات. شريك مؤسس ومدير التقنية في ByteVectors." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Apply the saved theme, or the OS preference, before first paint so the
+      // page never flashes the wrong palette. script.js handles later changes.
+      (() => {
+        let saved = null;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch {}
+        const dark =
+          saved === "dark" ||
+          (saved !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/script.js" defer></script>
   </head>
@@ -47,7 +75,7 @@
         </nav>
       </div>
       <a
-        class="language-switch"
+        class="header-control language-switch"
         href="en.html"
         lang="en"
         hreflang="en"
@@ -55,6 +83,22 @@
         title="English"
         >EN</a
       >
+      <button
+        class="header-control theme-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="الوضع الداكن"
+        title="الوضع الداكن"
+        hidden
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      </button>
     </header>
     <main id="main" class="page-frame">
       <section class="hero container" aria-labelledby="hero-title">
@@ -94,9 +138,48 @@
             >استكشف حسابي على GitHub <span aria-hidden="true">↗</span></a
           >
         </div>
+        <!-- Filters need JavaScript, so they stay hidden until script.js enhances them. -->
+        <div class="project-tools" id="project-tools" hidden>
+          <div class="filter-group">
+            <p class="field-label" id="filter-label">تصفية حسب الفئة</p>
+            <div class="chips" role="group" aria-labelledby="filter-label">
+              <button class="chip" type="button" data-filter="all" aria-pressed="true">الكل</button>
+              <button class="chip" type="button" data-filter="web" aria-pressed="false">الويب</button>
+              <button class="chip" type="button" data-filter="mobile" aria-pressed="false">الجوال</button>
+              <button class="chip" type="button" data-filter="games" aria-pressed="false">الألعاب</button>
+              <button class="chip" type="button" data-filter="ai" aria-pressed="false">الذكاء الاصطناعي</button>
+            </div>
+          </div>
+          <div class="search-field">
+            <label for="project-search">ابحث في المشاريع</label>
+            <div class="search-control">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="project-search"
+                name="project-search"
+                type="search"
+                placeholder="مثل: Flutter أو لعبة أو Supabase"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                aria-controls="project-grid"
+              />
+            </div>
+          </div>
+          <p
+            id="filter-status"
+            class="filter-status metadata"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></p>
+        </div>
         <!-- Project facts and destination links sourced from the supplied résumé. -->
-        <div class="project-grid">
-          <article class="project">
+        <div class="project-grid" id="project-grid">
+          <article class="project" data-categories="web ai">
             <a
               class="project-cover"
               href="#fix-my-bad-resume-details"
@@ -153,7 +236,7 @@
               </div>
             </details>
           </article>
-          <article class="project">
+          <article class="project" data-categories="web">
             <a
               class="project-cover"
               href="#sanad-details"
@@ -210,7 +293,7 @@
               </div>
             </details>
           </article>
-          <article class="project">
+          <article class="project" data-categories="web">
             <a
               class="project-cover"
               href="#unis-market-details"
@@ -268,7 +351,7 @@
               </div>
             </details>
           </article>
-          <article class="project">
+          <article class="project" data-categories="mobile">
             <a
               class="project-cover"
               href="#refit-details"
@@ -325,7 +408,7 @@
               </div>
             </details>
           </article>
-          <article class="project">
+          <article class="project" data-categories="games">
             <a
               class="project-cover"
               href="#last-trial-details"
@@ -384,6 +467,12 @@
             </details>
           </article>
         </div>
+        <div class="project-empty" id="project-empty" hidden>
+          <p>جرّب كلمة أو فئة أخرى.</p>
+          <button class="button button-secondary" type="button" id="filter-reset">
+            إعادة ضبط التصفية
+          </button>
+        </div>
       </section>
       <section
         id="about"
@@ -428,11 +517,11 @@
         <div class="about-block">
           <h3>الخبرة العملية</h3>
           <div class="experience-list">
-            <article class="experience-row">
+            <article class="experience-row is-current">
               <div>
                 <h4>ByteVectors</h4>
                 <p>شريك مؤسس ومدير التقنية</p>
-                <p class="metadata">نوفمبر ٢٠٢٤ – حتى الآن · عمل هجين</p>
+                <p class="metadata">نوفمبر 2024 – حتى الآن · عمل هجين</p>
               </div>
               <p>
                 قدت البنية التقنية ومسار إنتاج Last Trial التي أُطلقت على Steam،
@@ -448,11 +537,11 @@
               </p>
               
             </article>
-            <article class="experience-row">
+            <article class="experience-row is-current">
               <div>
                 <h4>KFUPM RoboNexus</h4>
                 <p>مطوّر تطبيقات جوال</p>
-                <p class="metadata">فبراير ٢٠٢٦ – حتى الآن · عن بُعد</p>
+                <p class="metadata">فبراير 2026 – حتى الآن · عن بُعد</p>
               </div>
               <p>
                 أطلقت خلال ستة أسابيع تطبيق Flutter متعدد المنصات لكأس العالم
@@ -464,12 +553,12 @@
               <div>
                 <h4>وحدة العمل التطوعي بجامعة الملك فهد</h4>
                 <p>مطوّر برمجيات متكامل</p>
-                <p class="metadata">سبتمبر ٢٠٢٥ – أغسطس ٢٠٢٦ · الظهران</p>
+                <p class="metadata">سبتمبر 2025 – أغسطس 2026 · الظهران</p>
               </div>
               <p>
                 طوّرت الموقع الرسمي لوحدة العمل التطوعي باستخدام Next.js
                 وSupabase، وأنظمة تسجيل لفعالية Givathon والمهرجان السنوي للتطوع
-                لخدمة أكثر من ١٠٠٠ مشارك، مع تسجيل الفرق وتذاكر QR ولوحة إدارة.
+                لخدمة أكثر من 1000 مشارك، مع تسجيل الفرق وتذاكر QR ولوحة إدارة.
                 وصمّمت قواعد PostgreSQL بأمان على مستوى الصفوف ونماذج بيانات
                 ثنائية اللغة.
                 <a

@@ -4,3 +4,17 @@ node_modules/
 .env.*
 !.env.example
 *.log
+
+# Test output
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# AI evidence: submitted on Blackboard, never committed (assignment §6)
+conversations/
+artifacts/
+*-ai-evidence.zip
+
+# Brand identity source package (kept locally; the site copies only what it uses)
+/design/
