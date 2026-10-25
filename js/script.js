@@ -426,3 +426,45 @@ function updateLanguageDestination() {
 }
 updateLanguageDestination();
 window.addEventListener("hashchange", updateLanguageDestination);
+
+// Theme: the inline <head> script already applied the saved or system theme.
+// The toggle saves an explicit choice; without one, the page follows the OS.
+const themeToggle = document.querySelector(".theme-toggle");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function readSavedTheme() {
+  try {
+    const saved = localStorage.getItem("theme");
+    return saved === "dark" || saved === "light" ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+  themeColor.content = getComputedStyle(document.documentElement)
+    .getPropertyValue("--color-canvas")
+    .trim();
+}
+
+themeToggle.addEventListener("click", () => {
+  const next =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("theme", next);
+  } catch {
+    // Storage can be blocked (private mode); the theme still applies for this visit.
+  }
+  // Cross-fade where View Transitions are supported; otherwise switch instantly.
+  if (document.startViewTransition && !reducedMotion.matches)
+    document.startViewTransition(() => applyTheme(next));
+  else applyTheme(next);
+});
+systemDark.addEventListener("change", (event) => {
+  if (!readSavedTheme()) applyTheme(event.matches ? "dark" : "light");
+});
+applyTheme(readSavedTheme() ?? (systemDark.matches ? "dark" : "light"));
+themeToggle.hidden = false;

@@ -21,6 +21,10 @@
   --color-focus: #1a1a1a;
   --color-error: #b42318;
   --color-success: #216e39;
+  --color-surface-translucent: rgb(255 255 255 / 96%);
+  --color-on-image: #fff;
+  --color-brand-tile: #1a1a1a;
+  color-scheme: light;
 
   /* Spacing */
   --space-1: 4px;
@@ -68,6 +72,31 @@
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
   --z-header: 20;
   --z-status: 60;
+}
+
+/* Dark theme: a complete semantic palette, not an inversion. The inline <head>
+   script sets data-theme from localStorage or the OS before first paint. */
+:root[data-theme="dark"] {
+  --color-canvas: #121212;
+  --color-surface: #1c1c1c;
+  --color-surface-subtle: #262626;
+  --color-text: #f2f2f2;
+  --color-text-secondary: #bdbdbd;
+  --color-text-muted: #a3a3a3;
+  --color-border: #2e2e2e;
+  --color-border-control: #7a7a7a;
+  --color-action: #f2f2f2;
+  --color-action-hover: #d6d6d6;
+  --color-on-action: #121212;
+  --color-focus: #f2f2f2;
+  --color-error: #f97066;
+  --color-success: #6fcf97;
+  --color-surface-translucent: rgb(28 28 28 / 96%);
+  --color-brand-tile: #000;
+  --shadow-soft: 0 8px 24px rgb(0 0 0 / 40%);
+  --shadow-control: 0 4px 12px rgb(0 0 0 / 45%);
+  --shadow-hover: 0 12px 28px rgb(0 0 0 / 50%);
+  color-scheme: dark;
 }
 
 /* 2. Local fonts */
@@ -248,7 +277,7 @@ details > div {
   top: var(--space-6);
   left: 50%;
   transform: translateX(-50%);
-  width: min(calc(100% - var(--gutter) * 2), 784px);
+  width: min(calc(100% - var(--gutter) * 2), 848px);
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -264,7 +293,7 @@ details > div {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
-  background: rgb(255 255 255 / 96%);
+  background: var(--color-surface-translucent);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-soft);
@@ -289,7 +318,7 @@ details > div {
   height: 40px;
   flex: 0 0 40px;
   overflow: hidden;
-  background: var(--color-text);
+  background: var(--color-brand-tile);
   border-radius: var(--radius-small);
 }
 
@@ -303,6 +332,11 @@ details > div {
 
 .brand-mark-light {
   background: transparent;
+}
+
+/* The footer uses the supplied black logo; invert it so it stays visible in dark mode. */
+[data-theme="dark"] .brand-mark-light img {
+  filter: invert(1);
 }
 
 nav {
@@ -330,8 +364,8 @@ nav a[aria-current="location"] {
 }
 
 nav .nav-contact {
-  background: var(--color-text);
-  color: var(--color-surface);
+  background: var(--color-action);
+  color: var(--color-on-action);
   margin-inline-start: var(--space-2);
 }
 
@@ -364,7 +398,7 @@ nav .nav-contact[aria-current="location"] {
   transform: translateY(5px);
 }
 
-.language-switch {
+.header-control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -383,8 +417,32 @@ nav .nav-contact[aria-current="location"] {
     box-shadow var(--duration-ui);
 }
 
-.language-switch:hover {
+.header-control:hover {
   background: var(--color-surface-subtle);
+}
+
+.theme-toggle {
+  padding: 0;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The icon shows the action: a moon switches to dark, a sun switches back. */
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 /* 6. Hero and action buttons */
@@ -660,7 +718,7 @@ h1 {
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-8);
-  color: var(--color-on-action);
+  color: var(--color-on-image);
   background: linear-gradient(transparent 40%, rgb(0 0 0 / 85%) 100%);
 }
 
@@ -1212,7 +1270,7 @@ input::placeholder,
     gap: 0;
   }
 
-  .language-switch {
+  .header-control {
     width: 44px;
     height: 44px;
     flex-basis: 44px;
