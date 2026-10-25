@@ -245,18 +245,29 @@ fields.forEach((field) => {
     delete status.dataset.state;
   });
 });
+// Slide the status message in so a repeated result still reads as new feedback.
+function showStatus(state, message) {
+  status.dataset.state = state;
+  status.textContent = message;
+  if (reducedMotion.matches || !status.animate) return;
+  status.animate(
+    [
+      { opacity: 0, transform: "translateY(-6px)" },
+      { opacity: 1, transform: "translateY(0)" },
+    ],
+    { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" },
+  );
+}
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const results = fields.map(validateField);
   if (results.includes(false)) {
-    status.dataset.state = "invalid";
-    status.textContent = formCopy.invalid;
+    showStatus("invalid", formCopy.invalid);
     fields[results.indexOf(false)].focus();
     return;
   }
   // Local checks are synchronous. Never simulate a request or claim delivery.
-  status.dataset.state = "valid";
-  status.textContent = formCopy.valid;
+  showStatus("valid", formCopy.valid);
 });
 document.querySelector("#year").textContent = new Date().getFullYear();
 
