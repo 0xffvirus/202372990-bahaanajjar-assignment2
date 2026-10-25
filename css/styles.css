@@ -1282,6 +1282,14 @@ input::placeholder,
   }
 }
 
+/* Narrow phones: the name can't fit beside three controls, so show the logo only.
+   The link keeps its aria-label, and the hero heading shows the full name. */
+@media (max-width: 389px) {
+  .identity > span:last-child {
+    display: none;
+  }
+}
+
 /* 15. Tablet layout — subgrid keeps neighboring project rows aligned */
 @media (min-width: 768px) {
   :root {
