@@ -172,16 +172,10 @@ for (const locale of LOCALES) {
       await expect(page.locator("#refit-details > div")).toBeVisible();
     });
 
-    test("a hash link to a filtered-out project scrolls its notes into view", async ({ page, browserName }) => {
-      // SITE BUG (js/script.js:302-309, openProjectDetails): the browser tries to
-      // scroll to the fragment while the card is still display:none, then the
-      // hashchange handler un-hides it but never scrolls. Chromium re-applies the
-      // fragment scroll after layout; Firefox and WebKit leave the opened notes
-      // far below the viewport.
-      test.fail(
-        browserName !== "chromium",
-        "Firefox/WebKit do not scroll to a project un-hidden by the hashchange reset",
-      );
+    test("a hash link to a filtered-out project scrolls its notes into view", async ({ page }) => {
+      // Regression: the browser scrolls to the fragment while the card is still
+      // display:none, so openProjectDetails must scroll again after resetting the
+      // filters (Firefox and WebKit otherwise left the notes far below the viewport).
       await chip(page, locale, "games").click();
       await searchBox(page, locale).scrollIntoViewIfNeeded();
       await page.evaluate(() => {

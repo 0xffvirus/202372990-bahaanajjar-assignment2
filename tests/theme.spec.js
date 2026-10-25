@@ -12,7 +12,7 @@ async function expectTheme(page, theme) {
 }
 
 // Checked after a toggle or OS change. The value written during page load is
-// covered separately because WebKit can get it wrong (see the test.fail below).
+// covered separately with a delayed stylesheet (WebKit regression below).
 async function expectThemeColor(page, theme) {
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
     "content",
@@ -117,16 +117,10 @@ test.describe("theme preference handling", () => {
   });
 
   for (const scheme of ["light", "dark"]) {
-    test(`theme-color meta matches the ${scheme} canvas on load, even with a slow stylesheet`, async ({ page, browserName }) => {
-      // SITE BUG (js/script.js:456-462, applyTheme): theme-color is read from the
-      // --color-canvas custom property. WebKit can run the deferred script before
-      // css/styles.css has applied, so the property is "" and the meta tag is set
-      // to content="" until the user toggles. Happens ~1 in 15 plain loads in
-      // WebKit; delaying the stylesheet makes it deterministic.
-      test.fail(
-        browserName === "webkit",
-        "WebKit runs script.js before the stylesheet applies; theme-color becomes empty",
-      );
+    test(`theme-color meta matches the ${scheme} canvas on load, even with a slow stylesheet`, async ({ page }) => {
+      // Regression: WebKit can run the deferred script before css/styles.css
+      // applies, so reading --color-canvas from computed style returned "" and
+      // left theme-color empty. Delaying the stylesheet makes that deterministic.
       await page.emulateMedia({ colorScheme: scheme });
       await page.route("**/css/styles.css", async (route) => {
         const response = await route.fetch();

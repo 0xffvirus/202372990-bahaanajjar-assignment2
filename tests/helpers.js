@@ -22,10 +22,10 @@ export const CATEGORY_PROJECTS = {
   ai: ["fix-my-bad-resume"],
 };
 
-// Arabic-Indic digits, written out so the test does not reuse the site's Intl call.
-const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-export const toArabicDigits = (n) =>
-  String(n).replace(/\d/g, (d) => ARABIC_DIGITS[Number(d)]);
+// The site echoes queries inside Unicode isolates (FSI … PDI) so mixed-direction
+// text keeps its order; the brand voice rules use Western digits in both locales.
+const FSI = "\u2068";
+const PDI = "\u2069";
 
 const en = {
   file: "en.html",
@@ -49,7 +49,7 @@ const en = {
       ? `Showing all ${TOTAL} projects`
       : `Showing ${shown} of ${TOTAL} projects`,
   noMatch: (query, category) =>
-    `No projects match “${query}”${category ? ` in ${category}` : ""}.`,
+    `No projects match “${FSI}${query}${PDI}”${category ? ` in ${category}` : ""}.`,
   form: {
     required: {
       name: "Please enter your name.",
@@ -60,8 +60,8 @@ const en = {
     invalid:
       "Please check the highlighted fields. Your message has not been sent.",
     valid:
-      "Your message passes the form checks. This is a frontend demo — nothing has been sent or stored. Use the direct email link to get in touch.",
-    notSentPhrase: "nothing has been sent",
+      "Your message looks good. This demo doesn’t send anything, so please use the email link instead.",
+    notSentPhrase: "doesn’t send anything",
     sample: { name: "Ada Lovelace", email: "ada@example.com", message: "Hello there!" },
   },
   noscriptNote: "Enable JavaScript to try form validation.",
@@ -91,9 +91,9 @@ const ar = {
   cover: (title) => `عن مشروع ${title}`,
   titles: { sanad: "سند", refit: "Refit: Reset Your Life" },
   countText: (shown) =>
-    `المشاريع المعروضة: ${toArabicDigits(shown)} من ${toArabicDigits(TOTAL)}`,
+    `المشاريع المعروضة: ${shown} من ${TOTAL}`,
   noMatch: (query, category) =>
-    `لا توجد مشاريع تطابق «${query}»${category ? ` في فئة ${category}` : ""}.`,
+    `لا توجد مشاريع تطابق «${FSI}${query}${PDI}»${category ? ` في فئة ${category}` : ""}.`,
   form: {
     required: {
       name: "يرجى إدخال اسمك.",
@@ -103,8 +103,8 @@ const ar = {
     invalidEmail: "يرجى إدخال بريد إلكتروني صالح، مثل you@example.com.",
     invalid: "يرجى مراجعة الحقول الموضّحة. لم تُرسل رسالتك.",
     valid:
-      "بيانات رسالتك صالحة. هذا نموذج تجريبي، ولم تُرسل أو تُحفظ أي معلومات. للتواصل، استخدم رابط البريد الإلكتروني المباشر.",
-    notSentPhrase: "لم تُرسل أو تُحفظ",
+      "رسالتك جاهزة. هذا نموذج تجريبي لا يرسل شيئًا، لذا استخدم رابط البريد الإلكتروني بدلًا منه.",
+    notSentPhrase: "لا يرسل شيئًا",
     sample: { name: "بهاء", email: "bahaa@example.com", message: "مرحبًا، كيف حالك؟" },
   },
   noscriptNote: "فعّل JavaScript لتجربة التحقق من النموذج.",
@@ -114,7 +114,7 @@ export const LOCALES = [en, ar];
 
 export const COLORS = {
   light: { canvas: "#f7f7f7", body: "rgb(247, 247, 247)" },
-  dark: { canvas: "#121212", body: "rgb(18, 18, 18)" },
+  dark: { canvas: "#000000", body: "rgb(0, 0, 0)" },
 };
 
 /** True when the page uses the < 768px layout (nav behind the menu button). */
