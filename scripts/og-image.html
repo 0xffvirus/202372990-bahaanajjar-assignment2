@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Template for the 1200×630 link-preview images. Rendered by make-og-images.mjs;
+     ?lang=ar switches to the Arabic text and RTL layout. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: "Thmanyah Sans";
+        src: url("../assets/font/thmanyahsans/woff2/thmanyahsans-Bold.woff2") format("woff2");
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: "Thmanyah Sans";
+        src: url("../assets/font/thmanyahsans/woff2/thmanyahsans-Regular.woff2") format("woff2");
+        font-weight: 400;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        position: relative;
+        padding: 72px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #000; /* Brand black */
+        color: #f1f1f1; /* Brand chalk */
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      :lang(ar) body { font-family: "Thmanyah Sans", sans-serif; }
+      /* Echo pattern on the end side, fading out before the text (brand rule). */
+      body::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: 470px;
+        background: url("../assets/images/brand/patterns/echo-dark-strong.svg") no-repeat right center / cover;
+        mask-image: linear-gradient(to left, #000 50%, transparent);
+      }
+      [dir="rtl"] body::after { transform: scaleX(-1); }
+      .mark { width: 88px; height: 88px; position: relative; z-index: 1; }
+      /* The supplied PNG carries wide transparent margins (brand clear space). */
+      .mark img { width: 220px; height: 220px; margin: -66px; }
+      .text { position: relative; z-index: 1; max-width: 620px; }
+      h1 { font-size: 96px; line-height: 1.15; letter-spacing: -0.05em; font-weight: 700; }
+      :lang(ar) h1 { letter-spacing: normal; line-height: 1.5; }
+      p { margin-top: 16px; font-size: 32px; line-height: 1.4; color: #cacaca; }
+    </style>
+  </head>
+  <body>
+    <div class="mark">
+      <img src="../assets/images/brand/White%20Logo%20Transparent%20Background.png" alt="" />
+    </div>
+    <div class="text">
+      <h1 id="name">Bahaa Najjar.</h1>
+      <p id="role">Software engineering student. Co-Founder &amp; CTO at ByteVectors.</p>
+    </div>
+    <script>
+      if (new URLSearchParams(location.search).get("lang") === "ar") {
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+        document.getElementById("name").textContent = "بهاء نجار.";
+        document.getElementById("role").textContent =
+          "طالب هندسة برمجيات. شريك مؤسس ومدير التقنية في ByteVectors.";
+      }
+    </script>
+  </body>
+</html>
