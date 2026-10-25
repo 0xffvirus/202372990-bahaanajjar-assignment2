@@ -94,9 +94,49 @@
             >Explore my GitHub <span aria-hidden="true">↗</span></a
           >
         </div>
+        <!-- Filters need JavaScript, so they stay hidden until script.js enhances them. -->
+        <div class="project-tools" id="project-tools" hidden>
+          <div class="filter-group">
+            <p class="field-label" id="filter-label">Filter by category</p>
+            <div class="chips" role="group" aria-labelledby="filter-label">
+              <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="chip" type="button" data-filter="web" aria-pressed="false">Web</button>
+              <button class="chip" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+              <button class="chip" type="button" data-filter="games" aria-pressed="false">Games</button>
+              <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI</button>
+            </div>
+          </div>
+          <div class="search-field">
+            <label for="project-search">Search projects</label>
+            <div class="search-control">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="project-search"
+                name="project-search"
+                type="search"
+                dir="auto"
+                placeholder="Try Flutter, game, or Supabase"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                aria-controls="project-grid"
+              />
+            </div>
+          </div>
+          <p
+            id="filter-status"
+            class="filter-status metadata"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></p>
+        </div>
         <!-- Project facts and destination links sourced from the supplied résumé. -->
-        <div class="project-grid">
-          <article class="project">
+        <div class="project-grid" id="project-grid">
+          <article class="project" data-categories="web ai">
             <a
               class="project-cover"
               href="#fix-my-bad-resume-details"
@@ -155,7 +195,7 @@
               </div>
             </details>
           </article>
-          <article class="project">
+          <article class="project" data-categories="web">
             <a
               class="project-cover"
               href="#sanad-details"
@@ -214,7 +254,7 @@
               </div>
             </details>
           </article>
-          <article class="project">
+          <article class="project" data-categories="web">
             <a
               class="project-cover"
               href="#unis-market-details"
@@ -275,7 +315,7 @@
               </div>
             </details>
           </article>
-          <article class="project">
+          <article class="project" data-categories="mobile">
             <a
               class="project-cover"
               href="#refit-details"
@@ -334,7 +374,7 @@
               </div>
             </details>
           </article>
-          <article class="project">
+          <article class="project" data-categories="games">
             <a
               class="project-cover"
               href="#last-trial-details"
@@ -393,6 +433,12 @@
               </div>
             </details>
           </article>
+        </div>
+        <div class="project-empty" id="project-empty" hidden>
+          <p>Try a different word or category.</p>
+          <button class="button button-secondary" type="button" id="filter-reset">
+            Reset filters
+          </button>
         </div>
       </section>
       <section
