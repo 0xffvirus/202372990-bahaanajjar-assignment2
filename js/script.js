@@ -179,8 +179,130 @@ reducedMotion.addEventListener("change", () =>
   disclosures.forEach((controller) => controller.finish()),
 );
 
+// Project filters: a category chip and the live search combine, and both must match.
+const projectTools = document.querySelector("#project-tools");
+const projects = [...document.querySelectorAll(".project")];
+const chips = [...projectTools.querySelectorAll(".chip")];
+const searchInput = document.querySelector("#project-search");
+const filterStatus = document.querySelector("#filter-status");
+const emptyState = document.querySelector("#project-empty");
+const formatCount = new Intl.NumberFormat(isArabic ? "ar-u-nu-arab" : "en")
+  .format;
+const categoryNames = new Map(
+  chips.map((chip) => [chip.dataset.filter, chip.textContent.trim()]),
+);
+let activeCategory = "all";
+
+// Fold case, Latin accents, and Arabic diacritics/letter variants, so "resume"
+// finds "résumé" and "اداره" finds "إدارة". NFKD splits hamza forms from alef.
+function normalizeSearch(text) {
+  return text
+    .normalize("NFKD")
+    .replace(/[̀-ͯـً-ٰٟ]/g, "")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .toLowerCase();
+}
+
+// Index each card once: its title, caption, tags, notes, and category names.
+const searchIndex = new Map(
+  projects.map((project) => {
+    const categories = project.dataset.categories.split(" ");
+    const text = [
+      ...project.querySelectorAll("h3, .project-caption, .project-details p"),
+    ].map((element) => element.textContent);
+    categories.forEach((key) => text.push(key, categoryNames.get(key) ?? ""));
+    return [project, { categories, text: normalizeSearch(text.join(" ")) }];
+  }),
+);
+
+function describeResults(shown, query) {
+  const total = projects.length;
+  const category =
+    activeCategory === "all" ? "" : categoryNames.get(activeCategory);
+  if (isArabic) {
+    if (shown > 0)
+      return `المشاريع المعروضة: ${formatCount(shown)} من ${formatCount(total)}`;
+    const scope = category ? ` في فئة ${category}` : "";
+    return query
+      ? `لا توجد مشاريع تطابق «${query}»${scope}.`
+      : `لا توجد مشاريع${scope} حاليًا.`;
+  }
+  if (shown === total) return `Showing all ${total} projects`;
+  if (shown > 0) return `Showing ${shown} of ${total} projects`;
+  const scope = category ? ` in ${category}` : "";
+  return query
+    ? `No projects match “${query}”${scope}.`
+    : `No projects${scope} yet.`;
+}
+
+function applyFilters(animate = true) {
+  const query = searchInput.value.trim();
+  const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
+  let shown = 0;
+  let revealed = 0;
+  projects.forEach((project) => {
+    const { categories, text } = searchIndex.get(project);
+    const matches =
+      (activeCategory === "all" || categories.includes(activeCategory)) &&
+      terms.every((term) => text.includes(term));
+    const wasHidden = project.hidden;
+    project.hidden = !matches;
+    if (!matches) return;
+    shown += 1;
+    // Fade in only cards that were hidden, staggered so the change reads clearly.
+    if (animate && wasHidden && !reducedMotion.matches && project.animate) {
+      project.animate(
+        [
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        {
+          duration: 400,
+          delay: revealed * 60,
+          easing: "cubic-bezier(.2,.8,.2,1)",
+          fill: "backwards",
+        },
+      );
+      revealed += 1;
+    }
+  });
+  emptyState.hidden = shown > 0;
+  filterStatus.textContent = describeResults(shown, query);
+}
+
+function setCategory(category) {
+  activeCategory = category;
+  chips.forEach((chip) =>
+    chip.setAttribute("aria-pressed", String(chip.dataset.filter === category)),
+  );
+}
+
+function resetFilters() {
+  searchInput.value = "";
+  setCategory("all");
+  applyFilters();
+}
+
+chips.forEach((chip) =>
+  chip.addEventListener("click", () => {
+    setCategory(chip.dataset.filter);
+    applyFilters();
+  }),
+);
+searchInput.addEventListener("input", () => applyFilters());
+// The reset button disappears with the empty state, so move focus to the search field.
+document.querySelector("#filter-reset").addEventListener("click", () => {
+  resetFilters();
+  searchInput.focus();
+});
+projectTools.hidden = false;
+applyFilters(false);
+
 function openProjectDetails(target) {
   if (!(target instanceof HTMLDetailsElement)) return;
+  // A link to a filtered-out project clears the filters so its notes are visible.
+  if (target.closest(".project")?.hidden) resetFilters();
   const controller = disclosures.get(target);
   if (controller) controller.setOpen(true);
   else target.open = true;

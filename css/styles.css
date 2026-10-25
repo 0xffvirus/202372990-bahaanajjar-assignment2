@@ -543,7 +543,84 @@ h1 {
   margin-bottom: var(--space-12);
 }
 
-/* 7. Project cards and disclosures */
+/* 7. Project filters, cards, and disclosures */
+.project-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Chips are controls, so they use the control border rather than the decorative tag border. */
+.chip {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--font-meta);
+  font-weight: 500;
+  line-height: 1.4;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.chip:hover {
+  background: var(--color-surface-subtle);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-action);
+  border-color: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.search-control {
+  position: relative;
+}
+
+.search-control svg {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.search-control input {
+  padding-inline-start: calc(var(--space-4) + 20px + var(--space-2));
+  appearance: none;
+}
+
+.filter-status {
+  grid-column: 1 / -1;
+}
+
+.project-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -878,7 +955,8 @@ h1 {
   margin-bottom: var(--space-5);
 }
 
-label {
+label,
+.field-label {
   display: block;
   font-size: var(--font-meta);
   font-weight: 500;
@@ -1206,6 +1284,11 @@ input::placeholder,
 
   .form-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-tools {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    align-items: end;
   }
 
   .about-grid,
