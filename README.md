@@ -6,7 +6,7 @@ A responsive, bilingual (Arabic/English) personal portfolio built with plain HTM
 | --- | --- |
 | **Student** | Bahaa Mamdouh Najjar · ID `202372990` |
 | **Course** | SWE363 — Assignment 2: Interactive Features |
-| **Repository** | `202372990-BahaaNajjar-assignment2` (public) |
+| **Repository** | `202372990-bahaanajjar-assignment2` (public) |
 | **Live demo** | Not deployed yet. Optional: add a GitHub Pages link here. |
 
 ## What's new in Assignment 2
@@ -32,8 +32,8 @@ The site has **no dependencies and no build step**.
 **Option B: local server** (recommended; matches how it's hosted). Node.js 18+:
 
 ```sh
-git clone https://github.com/Web-Engineering-KFUPM/202372990-BahaaNajjar-assignment2.git
-cd 202372990-BahaaNajjar-assignment2
+git clone https://github.com/Web-Engineering-KFUPM/202372990-bahaanajjar-assignment2.git
+cd 202372990-bahaanajjar-assignment2
 npm start                  # node scripts/serve.mjs 4173 — no install needed
 ```
 

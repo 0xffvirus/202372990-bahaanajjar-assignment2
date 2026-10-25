@@ -122,10 +122,10 @@ One row per AI conversation (`C…`) or AI-generated artifact (`A…`). Full con
 
 ## 8. AI evidence ZIP
 
-Submitted on Blackboard as `202372990-BahaaNajjar-assignment2-ai-evidence.zip`, together with the repository link. **Not committed** to this repository (`.gitignore` excludes `conversations/`, `artifacts/` and `*-ai-evidence.zip`).
+Submitted on Blackboard as `202372990-bahaanajjar-assignment2-ai-evidence.zip`, together with the repository link. **Not committed** to this repository (`.gitignore` excludes `conversations/`, `artifacts/` and `*-ai-evidence.zip`).
 
 ```text
-202372990-BahaaNajjar-assignment2-ai-evidence.zip
+202372990-bahaanajjar-assignment2-ai-evidence.zip
 ├── conversations/
 │   ├── C01-claude-code-main-session.md       # /export from Claude Code
 │   ├── C02-test-engineer-subagent.jsonl      # sub-agent transcripts saved by Claude Code
