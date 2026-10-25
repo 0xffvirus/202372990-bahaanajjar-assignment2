@@ -101,7 +101,7 @@ Rules:
 - The reference's `#828282` intro gray is intentionally replaced with darker supporting text for readability.
 - A decorative border is not automatically sufficient for an interactive control boundary.
 - Check contrast over actual images and translucent surfaces; tokens alone do not guarantee accessibility.
-- Dark mode is outside the initial system. If added, define a complete semantic palette rather than invert colors.
+- Dark mode was added in Assignment 2 as a complete semantic palette (see section 18), not an inversion.
 
 ### Typography
 
@@ -684,6 +684,8 @@ These do not block building reusable layout and components:
 | Date | Decision |
 | --- | --- |
 | 2026-09-14 | Initial reference: monochrome foundation, 1120px container, shared rounded components, restrained motion, and content-first portfolio structure. |
+| 2026-10-25 | Assignment 2: dark semantic palette, three new semantic tokens, shared header control, filter chips, search field, empty state, and status motion (section 18). |
+| 2026-10-25 | Brand identity: brand dark palette, Echo hero pattern, diamond markers, touch icon and link-preview images, Western digits in Arabic (section 19). |
 
 When changing this system, update the affected token or component specification, its implementation, and representative pages together.
 
@@ -718,3 +720,100 @@ These decisions supersede the corresponding initial implementation decisions abo
 ## 17. Separate circular language control — 2026-09-18
 
 The floating header now groups the main navigation pill and a separate circular language link. The language control follows the pill in reading order (right in English, left in Arabic), uses a 52px desktop / 44px mobile circle, and displays “ع” or “EN” with a complete accessible language label. The combined group is capped at 784px with a 12px gap. The existing locale destinations and section-preserving behavior remain in use.
+
+## 18. Assignment 2 additions — 2026-10-25
+
+### Dark theme
+
+Dark mode is opt-in per the design system: a complete semantic palette under `:root[data-theme="dark"]`, never an inversion. Components keep consuming the same semantic tokens.
+
+The dark values come from the owner's brand guidelines (§03 Colour): on black the brand is Chalk, never pure white, which matches the chalk-on-black logo.
+
+| Token | Light | Dark (brand name) |
+| --- | --- | --- |
+| `--color-canvas` | `#F7F7F7` | `#000000` Black |
+| `--color-surface` | `#FFFFFF` | `#0F0F0F` Soot |
+| `--color-surface-subtle` | `#F0F0F0` | `#1A1A1A` Carbon |
+| `--color-text` | `#1A1A1A` | `#F1F1F1` Chalk |
+| `--color-text-secondary` | `#545454` | `#CACACA` (Chalk at 84% on black, solid) |
+| `--color-text-muted` | `#6B6B6B` | `#8F8F8F` Ash |
+| `--color-border` | `#E3E3E3` | Chalk at 16% |
+| `--color-border-control` | `#858585` | `#8F8F8F` Ash |
+| `--color-action` / `-hover` | `#1A1A1A` / `#303030` | `#F1F1F1` / `#FFFFFF` |
+| `--color-on-action` | `#FFFFFF` | `#000000` |
+| `--color-focus` | `#1A1A1A` | `#F1F1F1` |
+| `--color-error` / `--color-success` | `#B42318` / `#216E39` | `#FF8A80` / `#7BD88F` (brand "on dark" states) |
+| Shadows (soft / control / hover) | 6% / 8% / 10% black | 40% / 45% / 50% black |
+
+Measured WCAG contrast in dark mode, from the strongest to the weakest of the three surfaces: Chalk text 18.6–15.4:1, secondary 12.8–10.6:1, Ash muted text and control borders 6.5–5.4:1, error 9.2–7.6:1, success 12.1–10.0:1, primary button label 18.6:1 (21:1 on hover). All meet AA: 4.5:1 for text and 3:1 for control boundaries.
+
+New semantic tokens (both themes) replace literal values that broke in dark mode:
+
+- `--color-surface-translucent`: the floating header pill (`rgb(255 255 255 / 96%)` light, `rgb(28 28 28 / 96%)` dark).
+- `--color-on-image`: text over project imagery. It stays white in both themes, because `--color-on-action` flips to dark in dark mode.
+- `--color-brand-tile`: the header logo tile (`#1A1A1A` light, `#000` dark).
+- `--hero-pattern`: the hero's Echo pattern image, swapped per theme (see §19).
+
+Exceptions: the footer's supplied black logo is inverted with `filter: invert(1)` in dark mode, so no second asset is needed. `color-scheme` is set per theme so native controls and scrollbars match.
+
+Behavior: the first visit follows `prefers-color-scheme` and keeps following OS changes until the visitor chooses. The choice is stored in `localStorage` under `theme`. An inline `<head>` script sets `data-theme` before first paint, so there is no flash. Without JavaScript the light palette is used and the toggle stays hidden.
+
+### Header controls
+
+The language link's circular style is now the shared `.header-control` (52px desktop, 44px mobile). The theme toggle is a second instance. The header group cap grows from 784px to **848px** to fit both circles with the 12px gap. Below 390px the name can't fit beside three controls, so only the logo tile shows. The link keeps its accessible name, and the hero H1 shows the full name directly below. Verified at 320, 360 and 390px in both locales: header 44px tall, no overflow.
+
+Theme toggle: `<button aria-pressed>` with a constant accessible name ("Dark theme" / "الوضع الداكن"). The icon shows the action: a moon in light mode, a sun in dark mode.
+
+### Filter chips (new component)
+
+- Purpose: single-select category filter for a content grid; reusable for any future index page.
+- Anatomy: visible label (`.field-label`) → `role="group"` of `<button class="chip" aria-pressed>`, each starting with a 7px diamond (hollow at rest, filled when selected; see §19).
+- Shape: pill radius, 44px minimum height, meta-size medium text.
+- Boundary: chips are controls, so they use `--color-border-control`, not the decorative tag border. This keeps them visually distinct from the non-interactive tags.
+- States: default (surface), hover (`--color-surface-subtle`), selected (`--color-action` fill, `--color-on-action` text), focus-visible (global outline), and pressed via `aria-pressed`. Selection is a fill/contrast change, not a hue change.
+- Responsive: chips wrap; at 1024px and up the toolbar becomes chips + a 360px search column.
+
+### Search field
+
+A FormField variant: persistent visible label, `type="search"`, a 20px decorative magnifier at the inline start, and padding that reserves its space. It keeps the page direction (no `dir="auto"`), so the icon and the native clear button never overlap in RTL.
+
+### Result status and empty state
+
+- `#filter-status` is a polite live region with the result count. While typing, it updates once the visitor pauses (450ms), so screen readers announce the result once. Arabic uses a grammar-neutral form with Western digits, per the brand voice rules ("المشاريع المعروضة: 3 من 5"). The echoed query is direction-isolated, so `C++` keeps its order inside Arabic text.
+- The empty state follows the skill: one plain sentence and a way back. The status names the query and category; the panel offers **Reset filters**, which returns focus to the search field.
+
+### Motion
+
+| Motion | Spec |
+| --- | --- |
+| Cards revealed by a filter change | 400ms fade + 12px rise, 60ms stagger, newly shown cards only |
+| Theme switch | Browser View Transition cross-fade where supported; instant otherwise |
+| Form status message | 200ms fade + 6px slide |
+
+All of these are skipped under `prefers-reduced-motion: reduce`.
+
+## 19. Brand identity integration — 2026-10-25
+
+Source: the owner's brand guidelines (`design/`, kept out of git). The site keeps its soft-mono look; only ideas that fit it were adopted, each approved by the owner.
+
+**Adopted**
+
+| Brand element | Where it is used | Rule followed |
+| --- | --- | --- |
+| Dark palette (Black, Chalk, Soot, Carbon, Ash) | Dark theme tokens (§18) | "On black, the brand is Chalk, never pure white" |
+| **Echo** pattern: the mark's chamfered frame repeated outwards | Hero, end-side bottom corner, from 1280px only. 300px wide, masked toward the start and top. Mirrored in Arabic. Light/dark subtle variants via `--hero-pattern`. | One pattern family per page; never under a headline; mirror for Arabic; Black/Chalk only |
+| Diamond (the mark's turned square) | Filter chips: ◇ at rest, ◆ selected. Experience timeline: ◆ current role, ◇ past, joined by a rail drawn per row. | The brand's "radio = diamond" and timeline components |
+| App icon | `apple-touch-icon` (180px, resized from the 1024px brand icon) | Logo used as supplied, never redrawn |
+| Link previews | `og-en.png` / `og-ar.png` (1200×630): black, logo, the hero's real name and role, Echo on the end side. Generated by `scripts/make-og-images.mjs` from `scripts/og-image.html`. | Text on plain black, pattern away from text; no placeholder copy |
+| Voice rules | Western digits in Arabic; shorter form confirmation | "Western digits (0–9) in both languages"; "Say less, mean it" |
+
+Pattern assets are copied into `assets/images/brand/patterns/` (about 2 KB each), with the solid black background rectangle removed, so they work on any canvas.
+
+**Not adopted, and why**
+
+- **Square corners, chamfered buttons, no pills, no shadows.** These would replace the soft-mono shape language the owner wants to keep.
+- **Chakra Petch / IBM Plex type pairing.** Marked "proposed" in the guide. The site keeps Thmanyah Sans (Arabic) and the system sans (English).
+- **"Header and hero always black."** It would remake the light theme. The mark already sits on its own black tile in the header.
+- **Section labels and numbered eyebrows.** The owner removed eyebrows in Assignment 1 (§15).
+- The **brand social-post image** is not used, because it still contains placeholder copy ("[One-line promise]").
+
