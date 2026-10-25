@@ -315,7 +315,14 @@ applyFilters({ animate: false });
 function openProjectDetails(target) {
   if (!(target instanceof HTMLDetailsElement)) return;
   // A link to a filtered-out project clears the filters so its notes are visible.
-  if (target.closest(".project")?.hidden) resetFilters();
+  // The browser already tried to scroll while the card was hidden, so scroll again.
+  if (target.closest(".project")?.hidden) {
+    resetFilters();
+    target.scrollIntoView({
+      block: "start",
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    });
+  }
   const controller = disclosures.get(target);
   if (controller) controller.setOpen(true);
   else target.open = true;
@@ -454,6 +461,9 @@ window.addEventListener("hashchange", updateLanguageDestination);
 const themeToggle = document.querySelector(".theme-toggle");
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+// Mirrors --color-canvas per theme. Read from JS rather than computed style:
+// Safari can run this deferred script before the stylesheet applies.
+const themeCanvas = { light: "#f7f7f7", dark: "#000000" };
 let currentTheme = document.documentElement.dataset.theme;
 
 function readSavedTheme() {
@@ -469,9 +479,7 @@ function applyTheme(theme) {
   currentTheme = theme;
   document.documentElement.dataset.theme = theme;
   themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
-  themeColor.content = getComputedStyle(document.documentElement)
-    .getPropertyValue("--color-canvas")
-    .trim();
+  themeColor.content = themeCanvas[theme];
 }
 
 themeToggle.addEventListener("click", () => {
